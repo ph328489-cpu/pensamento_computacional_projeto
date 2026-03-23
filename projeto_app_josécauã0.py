@@ -57,3 +57,75 @@ while True:
 
 else:
     print("Opção inválida. por favor, tente novamente. ") 
+
+# CREATE - Agendar corte
+    if escolha == '1':
+        print("\n--- Agendar Corte ---")
+        for i, c in enumerate(clientes):
+            print(f"{i} - {c['nome']}")
+
+        indice = int(input("Escolha o cliente: "))
+        servico = input("Serviço (corte/barba/corte e barba): ").lower()
+
+        valor = tabela_precos.get(servico, 0)
+
+        if valor > 0:
+            clientes[indice]["servico"] = servico
+            clientes[indice]["valor"] = valor
+            print(">> Agendamento realizado!")
+        else:
+            print(">> Serviço inválido!")
+
+    # READ - Ver agenda
+    elif escolha == '2':
+        print("\n--- Agenda do Dia ---")
+        for c in clientes:
+            if c["servico"]:
+                print(f"{c['nome']} - {c['servico']}")
+
+    # UPDATE - Alterar serviço
+    elif escolha == '3':
+        print("\n--- Alterar Serviço ---")
+        for i, c in enumerate(clientes):
+            print(f"{i} - {c['nome']}")
+
+        indice = int(input("Escolha o cliente: "))
+        novo_servico = input("Novo serviço: ").lower()
+
+        valor = tabela_precos.get(novo_servico, 0)
+
+        if valor > 0:
+            clientes[indice]["servico"] = novo_servico
+            clientes[indice]["valor"] = valor
+            print(">> Serviço atualizado!")
+        else:
+            print(">> Serviço inválido.")
+
+    # DELETE - Cancelar agendamento
+    elif escolha == '4':
+        print("\n--- Cancelar Agendamento ---")
+        for i, c in enumerate(clientes):
+            print(f"{i} - {c['nome']}")
+
+        indice = int(input("Escolha o cliente: "))
+
+        clientes[indice]["servico"] = None
+        clientes[indice]["valor"] = 0.0
+
+        print(">> Agendamento cancelado!")
+
+    # CREATE - Cadastrar cliente
+    elif escolha == '5':
+        print("\n--- Cadastro de Cliente ---")
+        nome = input("Nome: ")
+        telefone = input("Telefone: ")
+
+        cliente = {
+            "nome": nome,
+            "telefone": telefone,
+            "servico": None,
+            "valor": 0.0
+        }
+
+        clientes.append(cliente)
+        print(">> Cliente cadastrado!")
